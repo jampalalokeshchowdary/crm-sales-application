@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRM Sales App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         /* Global Styles */
         * {
@@ -14,190 +15,415 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 50%, #ffecb3 100%);
+            min-height: 100vh;
+            color: #2c2c2c;
+        }
+
+        /* Login Page Styles */
+        .login-container {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 50%, #ffecb3 100%);
         }
 
-        .container {
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h1 {
+            color: #f57f17;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Main App Styles */
         .app-container {
-            background: white;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 50%, #ffecb3 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f57f17 0%, #ff9800 100%);
             color: white;
-            padding: 1rem 2rem;
+            padding: 1.5rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(245, 127, 23, 0.3);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
         }
 
         .nav {
             display: flex;
-            gap: 1rem;
+            gap: 0.5rem;
         }
 
         .nav a {
-            color: white;
+            color: rgba(255, 255, 255, 0.9);
             text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            transition: background 0.3s;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .nav a:hover, .nav a.active {
             background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
         }
 
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Main Content */
         .main-content {
             flex: 1;
             padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
         }
 
-        h1, h2 {
+        /* Dashboard Styles */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h2 {
+            color: #f57f17;
+            font-size: 2.5rem;
             margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .dashboard-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #f57f17 0%, #ff9800 100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f57f17 0%, #ff9800 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-card h3 {
             color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f57f17 0%, #ff9800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Detailed Stats Grid */
+        .detailed-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .detailed-stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .detailed-stat-card h3 {
+            color: #f57f17;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(245, 127, 23, 0.1);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-item-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-item-value {
+            font-weight: bold;
+            color: #f57f17;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         label {
             display: block;
             margin-bottom: 0.5rem;
-            color: #555;
-            font-weight: 500;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 1rem;
+            border: 2px solid rgba(245, 127, 23, 0.2);
+            border-radius: 12px;
             font-size: 1rem;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
         }
 
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+            border-color: #f57f17;
+            box-shadow: 0 0 0 3px rgba(245, 127, 23, 0.1);
+            background: white;
         }
 
+        /* Button Styles */
         button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f57f17 0%, #ff9800 100%);
             color: white;
             border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 5px;
+            padding: 1rem 2rem;
+            border-radius: 12px;
             font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 25px rgba(245, 127, 23, 0.3);
         }
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+        button:active {
+            transform: translateY(0);
         }
 
         .btn-secondary {
-            background: #6c757d;
+            background: linear-gradient(135deg, #757575 0%, #9e9e9e 100%);
         }
 
         .btn-success {
-            background: #28a745;
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
         }
 
         .btn-danger {
-            background: #dc3545;
+            background: linear-gradient(135deg, #f44336 0%, #ef5350 100%);
         }
 
         .btn-small {
-            padding: 0.4rem 0.8rem;
+            padding: 0.5rem 1rem;
             font-size: 0.85rem;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            color: #f57f17;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
-            background: white;
-            border-radius: 5px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: transparent;
         }
 
         th, td {
-            padding: 1rem;
+            padding: 1.2rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid rgba(245, 127, 23, 0.1);
         }
 
         th {
-            background: #f8f9fa;
+            background: rgba(245, 127, 23, 0.1);
             font-weight: 600;
             color: #333;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         tr:hover {
-            background: #f8f9fa;
+            background: rgba(245, 127, 23, 0.05);
         }
 
-        .status-new { color: #17a2b8; }
-        .status-contacted { color: #ffc107; }
-        .status-qualified { color: #28a745; }
-
-        .stage-discovery { color: #17a2b8; }
-        .stage-proposal { color: #ffc107; }
-        .stage-won { color: #28a745; }
-        .stage-lost { color: #dc3545; }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
+        /* Status and Stage Styles */
+        .status-new, .stage-discovery { 
+            color: #2196f3;
+            background: rgba(33, 150, 243, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
-        .stat-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
+        .status-contacted, .stage-proposal { 
+            color: #ff9800;
+            background: rgba(255, 152, 0, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
-        .stat-card h3 {
-            color: #333;
-            margin-bottom: 0.5rem;
+        .status-qualified, .stage-won { 
+            color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
-        .stat-card .number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #667eea;
+        .stage-lost { 
+            color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
+        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -206,60 +432,137 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
         }
 
         .modal-content {
-            background-color: white;
-            margin: 10% auto;
-            padding: 2rem;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 20px;
             width: 90%;
             max-width: 500px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            color: #f57f17;
+            font-size: 1.5rem;
+            font-weight: 600;
         }
 
         .close {
             color: #aaa;
-            float: right;
             font-size: 28px;
             font-weight: bold;
             cursor: pointer;
+            transition: color 0.3s ease;
         }
 
         .close:hover {
-            color: black;
+            color: #f57f17;
+        }
+
+        /* Alert Styles */
+        .error, .success {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
         }
 
         .error {
-            color: #dc3545;
-            background: #f8d7da;
-            padding: 0.75rem;
-            border-radius: 5px;
-            margin-bottom: 1rem;
+            color: #d32f2f;
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
         }
 
         .success {
-            color: #155724;
-            background: #d4edda;
-            padding: 0.75rem;
-            border-radius: 5px;
-            margin-bottom: 1rem;
+            color: #2e7d32;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
         }
 
+        /* Actions */
         .actions {
             display: flex;
             gap: 0.5rem;
+            flex-wrap: wrap;
         }
 
+        /* Demo Credentials Box */
+        .demo-credentials {
+            background: rgba(245, 127, 23, 0.1);
+            border: 1px solid rgba(245, 127, 23, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .demo-credentials h4 {
+            color: #f57f17;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .demo-credentials p {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid white;
+            animation: spin 1s linear infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .nav {
+            .header {
                 flex-direction: column;
-                gap: 0.5rem;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
             }
             
             .main-content {
                 padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .detailed-stats {
+                grid-template-columns: 1fr;
             }
             
             table {
@@ -267,75 +570,137 @@
             }
             
             th, td {
-                padding: 0.5rem;
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 1.5rem;
             }
         }
     </style>
 </head>
 <body>
     <!-- Login Page -->
-    <div id="loginPage" class="container">
-        <h1 style="text-align: center; color: #333; margin-bottom: 2rem;">CRM Sales App</h1>
-        <div id="loginError" class="error" style="display: none;"></div>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-chart-line"></i> CRM Sales App</h1>
+                <p>Manage your sales pipeline effectively</p>
             </div>
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+            <div id="loginError" class="error" style="display: none;"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" style="width: 100%; margin-bottom: 1.5rem;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <div class="demo-credentials">
+                <h4><i class="fas fa-key"></i> Demo Credentials</h4>
+                <p><strong>Sales Rep:</strong> rep@demo.com / demo123</p>
+                <p><strong>Manager:</strong> manager@demo.com / demo123</p>
             </div>
-            <button type="submit" style="width: 100%; margin-bottom: 1rem;">Login</button>
-        </form>
-        <div style="text-align: center; color: #666;">
-            <p><strong>Demo Credentials:</strong></p>
-            <p>Rep: rep@demo.com / demo123</p>
-            <p>Manager: manager@demo.com / demo123</p>
         </div>
     </div>
 
     <!-- Main App -->
     <div id="mainApp" class="app-container" style="display: none;">
         <header class="header">
-            <h1>CRM Sales App</h1>
+            <h1><i class="fas fa-chart-line"></i> CRM Sales App</h1>
             <nav class="nav">
-                <a href="#" onclick="showDashboard()" id="dashboardNav" class="active">Dashboard</a>
-                <a href="#" onclick="showLeads()" id="leadsNav">Leads</a>
-                <a href="#" onclick="showOpportunities()" id="opportunitiesNav">Opportunities</a>
+                <a href="#" onclick="showDashboard()" id="dashboardNav" class="active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" onclick="showLeads()" id="leadsNav">
+                    <i class="fas fa-users"></i> Leads
+                </a>
+                <a href="#" onclick="showOpportunities()" id="opportunitiesNav">
+                    <i class="fas fa-bullseye"></i> Opportunities
+                </a>
             </nav>
-            <div>
-                <span id="userInfo"></span>
-                <button onclick="logout()" class="btn-secondary btn-small" style="margin-left: 1rem;">Logout</button>
+            <div class="user-info">
+                <span id="userInfo"><i class="fas fa-user"></i></span>
+                <button onclick="logout()" class="btn-secondary btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
             </div>
         </header>
 
         <main class="main-content">
             <!-- Dashboard -->
             <div id="dashboardSection">
-                <h2>Dashboard</h2>
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-chart-pie"></i> Sales Dashboard</h2>
+                    <p class="dashboard-subtitle">Track your sales performance and pipeline metrics</p>
+                </div>
+
                 <div class="stats-grid">
                     <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
                         <h3>Total Leads</h3>
-                        <div class="number" id="totalLeads">0</div>
+                        <div class="stat-number" id="totalLeads">0</div>
+                        <div class="stat-label">Active prospects in pipeline</div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
                         <h3>Total Opportunities</h3>
-                        <div class="number" id="totalOpportunities">0</div>
+                        <div class="stat-number" id="totalOpportunities">0</div>
+                        <div class="stat-label">Qualified opportunities</div>
                     </div>
                     <div class="stat-card">
-                        <h3>Total Value</h3>
-                        <div class="number" id="totalValue">$0</div>
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Pipeline Value</h3>
+                        <div class="stat-number" id="totalValue">$0</div>
+                        <div class="stat-label">Total potential revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Conversion Rate</h3>
+                        <div class="stat-number" id="conversionRate">0%</div>
+                        <div class="stat-label">Lead to opportunity ratio</div>
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div class="stat-card">
-                        <h3>Leads by Status</h3>
+                <div class="detailed-stats">
+                    <div class="detailed-stat-card">
+                        <h3><i class="fas fa-chart-bar"></i> Leads by Status</h3>
                         <div id="leadsStats"></div>
                     </div>
-                    <div class="stat-card">
-                        <h3>Opportunities by Stage</h3>
+                    <div class="detailed-stat-card">
+                        <h3><i class="fas fa-funnel-dollar"></i> Opportunities by Stage</h3>
                         <div id="opportunitiesStats"></div>
                     </div>
                 </div>
@@ -343,38 +708,46 @@
 
             <!-- Leads Section -->
             <div id="leadsSection" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                    <h2>Leads</h2>
-                    <button onclick="showAddLeadModal()" class="btn-success">Add New Lead</button>
+                <div class="table-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> Lead Management</h2>
+                        <button onclick="showAddLeadModal()" class="btn-success">
+                            <i class="fas fa-plus"></i> Add New Lead
+                        </button>
+                    </div>
+                    <table id="leadsTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user"></i> Name</th>
+                                <th><i class="fas fa-envelope"></i> Email</th>
+                                <th><i class="fas fa-phone"></i> Phone</th>
+                                <th><i class="fas fa-flag"></i> Status</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
                 </div>
-                <table id="leadsTable">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
             </div>
 
             <!-- Opportunities Section -->
             <div id="opportunitiesSection" style="display: none;">
-                <h2>Opportunities</h2>
-                <table id="opportunitiesTable">
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Value</th>
-                            <th>Stage</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
+                <div class="table-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bullseye"></i> Opportunity Pipeline</h2>
+                    </div>
+                    <table id="opportunitiesTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-briefcase"></i> Title</th>
+                                <th><i class="fas fa-dollar-sign"></i> Value</th>
+                                <th><i class="fas fa-layer-group"></i> Stage</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
             </div>
         </main>
     </div>
@@ -382,33 +755,41 @@
     <!-- Add/Edit Lead Modal -->
     <div id="leadModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeLeadModal()">&times;</span>
-            <h2 id="leadModalTitle">Add New Lead</h2>
+            <div class="modal-header">
+                <h2 id="leadModalTitle"><i class="fas fa-user-plus"></i> Add New Lead</h2>
+                <span class="close" onclick="closeLeadModal()">&times;</span>
+            </div>
             <div id="leadModalError" class="error" style="display: none;"></div>
             <form id="leadForm">
                 <input type="hidden" id="leadId">
                 <div class="form-group">
-                    <label for="leadName">Name:</label>
-                    <input type="text" id="leadName" name="name" required>
+                    <label for="leadName"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="leadName" name="name" required placeholder="Enter lead's full name">
                 </div>
                 <div class="form-group">
-                    <label for="leadEmail">Email:</label>
-                    <input type="email" id="leadEmail" name="email" required>
+                    <label for="leadEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="leadEmail" name="email" required placeholder="Enter email address">
                 </div>
                 <div class="form-group">
-                    <label for="leadPhone">Phone:</label>
-                    <input type="tel" id="leadPhone" name="phone" required>
+                    <label for="leadPhone"><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="leadPhone" name="phone" required placeholder="Enter phone number">
                 </div>
                 <div class="form-group">
-                    <label for="leadStatus">Status:</label>
+                    <label for="leadStatus"><i class="fas fa-flag"></i> Status</label>
                     <select id="leadStatus" name="status">
                         <option value="New">New</option>
                         <option value="Contacted">Contacted</option>
                         <option value="Qualified">Qualified</option>
                     </select>
                 </div>
-                <button type="submit">Save Lead</button>
-                <button type="button" onclick="closeLeadModal()" class="btn-secondary" style="margin-left: 1rem;">Cancel</button>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Lead
+                    </button>
+                    <button type="button" onclick="closeLeadModal()" class="btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -416,21 +797,29 @@
     <!-- Convert to Opportunity Modal -->
     <div id="convertModal" class="modal">
         <div class="modal-content">
-            <span class="close" onclick="closeConvertModal()">&times;</span>
-            <h2>Convert Lead to Opportunity</h2>
+            <div class="modal-header">
+                <h2><i class="fas fa-exchange-alt"></i> Convert Lead to Opportunity</h2>
+                <span class="close" onclick="closeConvertModal()">&times;</span>
+            </div>
             <div id="convertModalError" class="error" style="display: none;"></div>
             <form id="convertForm">
                 <input type="hidden" id="convertLeadId">
                 <div class="form-group">
-                    <label for="opportunityTitle">Opportunity Title:</label>
-                    <input type="text" id="opportunityTitle" name="title" required>
+                    <label for="opportunityTitle"><i class="fas fa-briefcase"></i> Opportunity Title</label>
+                    <input type="text" id="opportunityTitle" name="title" required placeholder="Enter opportunity title">
                 </div>
                 <div class="form-group">
-                    <label for="opportunityValue">Value ($):</label>
-                    <input type="number" id="opportunityValue" name="value" min="0" step="0.01" required>
+                    <label for="opportunityValue"><i class="fas fa-dollar-sign"></i> Estimated Value ($)</label>
+                    <input type="number" id="opportunityValue" name="value" min="0" step="0.01" required placeholder="0.00">
                 </div>
-                <button type="submit" class="btn-success">Convert to Opportunity</button>
-                <button type="button" onclick="closeConvertModal()" class="btn-secondary" style="margin-left: 1rem;">Cancel</button>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-success" style="flex: 1;">
+                        <i class="fas fa-check"></i> Convert to Opportunity
+                    </button>
+                    <button type="button" onclick="closeConvertModal()" class="btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -465,33 +854,31 @@
             
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
             
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa            spinner fa-spin"></i> Logging in...';
+
             try {
-                const response = await fetch(`${API_BASE}/api/login`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ email, password })
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    authToken = data.token;
-                    currentUser = data.user;
-                    
-                    // Store in localStorage
+                // Mock login validation
+                if ((email === 'rep@demo.com' || email === 'manager@demo.com') && password === 'demo123') {
+                    authToken = 'demo-token'; // Replace with real token from API
+                    currentUser = { email: email };
                     localStorage.setItem('authToken', authToken);
                     localStorage.setItem('currentUser', JSON.stringify(currentUser));
-                    
                     showMainApp();
                     loadDashboard();
                 } else {
-                    showError('loginError', data.error || 'Login failed');
+                    document.getElementById('loginError').style.display = 'block';
+                    document.getElementById('loginError').innerText = 'Invalid email or password.';
                 }
             } catch (error) {
-                showError('loginError', 'Network error. Please try again.');
+                console.error('Login error:', error);
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginError').innerText = 'An error occurred during login.';
+            } finally {
+                submitBtn.innerHTML = originalText;
             }
         });
 
@@ -500,7 +887,6 @@
             localStorage.removeItem('currentUser');
             authToken = null;
             currentUser = null;
-            
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginPage').style.display = 'flex';
         }
@@ -508,338 +894,164 @@
         function showMainApp() {
             document.getElementById('loginPage').style.display = 'none';
             document.getElementById('mainApp').style.display = 'flex';
-            document.getElementById('userInfo').textContent = `${currentUser.name} (${currentUser.role})`;
+            document.getElementById('userInfo').innerText = currentUser.email;
         }
 
-        // Navigation functions
         function showDashboard() {
-            setActiveNav('dashboardNav');
-            hideAllSections();
             document.getElementById('dashboardSection').style.display = 'block';
+            document.getElementById('leadsSection').style.display = 'none';
+            document.getElementById('opportunitiesSection').style.display = 'none';
+            document.getElementById('dashboardNav').classList.add('active');
+            document.getElementById('leadsNav').classList.remove('active');
+            document.getElementById('opportunitiesNav').classList.remove('active');
             loadDashboard();
         }
 
         function showLeads() {
-            setActiveNav('leadsNav');
-            hideAllSections();
+            document.getElementById('dashboardSection').style.display = 'none';
             document.getElementById('leadsSection').style.display = 'block';
-            loadLeads();
+            document.getElementById('opportunitiesSection').style.display = 'none';
+            document.getElementById('dashboardNav').classList.remove('active');
+            document.getElementById('leadsNav').classList.add('active');
+            document.getElementById('opportunitiesNav').classList.remove('active');
+            renderLeadsTable();
         }
 
         function showOpportunities() {
-            setActiveNav('opportunitiesNav');
-            hideAllSections();
-            document.getElementById('opportunitiesSection').style.display = 'block';
-            loadOpportunities();
-        }
-
-        function setActiveNav(activeId) {
-            document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
-            document.getElementById(activeId).classList.add('active');
-        }
-
-        function hideAllSections() {
             document.getElementById('dashboardSection').style.display = 'none';
             document.getElementById('leadsSection').style.display = 'none';
-            document.getElementById('opportunitiesSection').style.display = 'none';
+            document.getElementById('opportunitiesSection').style.display = 'block';
+            document.getElementById('dashboardNav').classList.remove('active');
+            document.getElementById('leadsNav').classList.remove('active');
+            document.getElementById('opportunitiesNav').classList.add('active');
+            renderOpportunitiesTable();
         }
 
-        // API helper functions
-        async function apiCall(endpoint, options = {}) {
-            const config = {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${authToken}`
-                },
-                ...options
-            };
+        function loadDashboard() {
+            document.getElementById('totalLeads').innerText = leads.length;
+            document.getElementById('totalOpportunities').innerText = opportunities.length;
+            const totalValue = opportunities.reduce((sum, opp) => sum + parseFloat(opp.value), 0);
+            document.getElementById('totalValue').innerText = `$${totalValue.toFixed(2)}`;
+            const conversionRate = leads.length ? ((opportunities.length / leads.length) * 100).toFixed(2) : 0;
+            document.getElementById('conversionRate').innerText = `${conversionRate}%`;
 
-            try {
-                const response = await fetch(`${API_BASE}${endpoint}`, config);
-                const data = await response.json();
-                
-                if (!response.ok) {
-                    throw new Error(data.error || 'API call failed');
-                }
-                
-                return data;
-            } catch (error) {
-                console.error('API Error:', error);
-                throw error;
-            }
-        }
+            // Populate detailed stats
+            const leadStatusStats = leads.reduce((acc, lead) => {
+                acc[lead.status] = (acc[lead.status] || 0) + 1;
+                return acc;
+            }, {});
+            const leadsStatsEl = document.getElementById('leadsStats');
+            leadsStatsEl.innerHTML = Object.entries(leadStatusStats)
+                .map(([status, count]) => `<div class="stat-item"><span class="stat-item-label">${status}</span><span class="stat-item-value">${count}</span></div>`)
+                .join('');
 
-        // Dashboard functions
-        async function loadDashboard() {
-            try {
-                const stats = await apiCall('/api/dashboard');
-                
-                document.getElementById('totalLeads').textContent = 
-                    Object.values(stats.leadsByStatus).reduce((a, b) => a + b, 0);
-                document.getElementById('totalOpportunities').textContent = 
-                    Object.values(stats.opportunitiesByStage).reduce((a, b) => a + b, 0);
-                document.getElementById('totalValue').textContent = 
-                    `${stats.totalValue.toLocaleString()}`;
-
-                // Lead stats
-                const leadsStatsHtml = Object.entries(stats.leadsByStatus)
-                    .map(([status, count]) => `<p>${status}: <strong>${count}</strong></p>`)
-                    .join('');
-                document.getElementById('leadsStats').innerHTML = leadsStatsHtml;
-
-                // Opportunity stats
-                const oppsStatsHtml = Object.entries(stats.opportunitiesByStage)
-                    .map(([stage, count]) => `<p>${stage}: <strong>${count}</strong></p>`)
-                    .join('');
-                document.getElementById('opportunitiesStats').innerHTML = oppsStatsHtml;
-
-            } catch (error) {
-                console.error('Failed to load dashboard:', error);
-            }
-        }
-
-        // Leads functions
-        async function loadLeads() {
-            try {
-                leads = await apiCall('/api/leads');
-                renderLeadsTable();
-            } catch (error) {
-                console.error('Failed to load leads:', error);
-            }
+            const oppStageStats = opportunities.reduce((acc, opp) => {
+                acc[opp.stage] = (acc[opp.stage] || 0) + 1;
+                return acc;
+            }, {});
+            const opportunitiesStatsEl = document.getElementById('opportunitiesStats');
+            opportunitiesStatsEl.innerHTML = Object.entries(oppStageStats)
+                .map(([stage, count]) => `<div class="stat-item"><span class="stat-item-label">${stage}</span><span class="stat-item-value">${count}</span></div>`)
+                .join('');
         }
 
         function renderLeadsTable() {
             const tbody = document.querySelector('#leadsTable tbody');
-            tbody.innerHTML = '';
-
-            leads.forEach(lead => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
+            tbody.innerHTML = leads.map((lead, index) => `
+                <tr>
                     <td>${lead.name}</td>
                     <td>${lead.email}</td>
                     <td>${lead.phone}</td>
                     <td><span class="status-${lead.status.toLowerCase()}">${lead.status}</span></td>
                     <td class="actions">
-                        <button onclick="editLead('${lead.id}')" class="btn-small">Edit</button>
-                        <button onclick="deleteLead('${lead.id}')" class="btn-small btn-danger">Delete</button>
-                        ${lead.status !== 'Qualified' ? 
-                            `<button onclick="convertLead('${lead.id}')" class="btn-small btn-success">Convert</button>` 
-                            : ''}
+                        <button onclick="showConvertModal(${index})" class="btn-success btn-small"><i class="fas fa-exchange-alt"></i></button>
+                        <button onclick="deleteLead(${index})" class="btn-danger btn-small"><i class="fas fa-trash"></i></button>
                     </td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-
-        function showAddLeadModal() {
-            document.getElementById('leadModalTitle').textContent = 'Add New Lead';
-            document.getElementById('leadForm').reset();
-            document.getElementById('leadId').value = '';
-            document.getElementById('leadModal').style.display = 'block';
-        }
-
-        function editLead(leadId) {
-            const lead = leads.find(l => l.id === leadId);
-            if (!lead) return;
-
-            document.getElementById('leadModalTitle').textContent = 'Edit Lead';
-            document.getElementById('leadId').value = lead.id;
-            document.getElementById('leadName').value = lead.name;
-            document.getElementById('leadEmail').value = lead.email;
-            document.getElementById('leadPhone').value = lead.phone;
-            document.getElementById('leadStatus').value = lead.status;
-            document.getElementById('leadModal').style.display = 'block';
-        }
-
-        function closeLeadModal() {
-            document.getElementById('leadModal').style.display = 'none';
-            document.getElementById('leadModalError').style.display = 'none';
-        }
-
-        document.getElementById('leadForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(e.target);
-            const leadData = {
-                name: formData.get('name'),
-                email: formData.get('email'),
-                phone: formData.get('phone'),
-                status: formData.get('status')
-            };
-
-            const leadId = document.getElementById('leadId').value;
-            
-            try {
-                if (leadId) {
-                    // Update existing lead
-                    await apiCall(`/api/leads/${leadId}`, {
-                        method: 'PUT',
-                        body: JSON.stringify(leadData)
-                    });
-                } else {
-                    // Create new lead
-                    await apiCall('/api/leads', {
-                        method: 'POST',
-                        body: JSON.stringify(leadData)
-                    });
-                }
-                
-                closeLeadModal();
-                loadLeads();
-                loadDashboard(); // Refresh dashboard stats
-            } catch (error) {
-                showError('leadModalError', error.message);
-            }
-        });
-
-        async function deleteLead(leadId) {
-            if (!confirm('Are you sure you want to delete this lead?')) return;
-            
-            try {
-                await apiCall(`/api/leads/${leadId}`, {
-                    method: 'DELETE'
-                });
-                loadLeads();
-                loadDashboard();
-            } catch (error) {
-                alert('Failed to delete lead: ' + error.message);
-            }
-        }
-
-        function convertLead(leadId) {
-            const lead = leads.find(l => l.id === leadId);
-            if (!lead) return;
-
-            document.getElementById('convertLeadId').value = leadId;
-            document.getElementById('opportunityTitle').value = `${lead.name} - Opportunity`;
-            document.getElementById('opportunityValue').value = '';
-            document.getElementById('convertModal').style.display = 'block';
-        }
-
-        function closeConvertModal() {
-            document.getElementById('convertModal').style.display = 'none';
-            document.getElementById('convertModalError').style.display = 'none';
-        }
-
-        document.getElementById('convertForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const leadId = document.getElementById('convertLeadId').value;
-            const title = document.getElementById('opportunityTitle').value;
-            const value = parseFloat(document.getElementById('opportunityValue').value);
-            
-            try {
-                await apiCall(`/api/leads/${leadId}/convert`, {
-                    method: 'POST',
-                    body: JSON.stringify({ title, value })
-                });
-                
-                closeConvertModal();
-                loadLeads();
-                loadOpportunities();
-                loadDashboard();
-                alert('Lead successfully converted to opportunity!');
-            } catch (error) {
-                showError('convertModalError', error.message);
-            }
-        });
-
-        // Opportunities functions
-        async function loadOpportunities() {
-            try {
-                opportunities = await apiCall('/api/opportunities');
-                renderOpportunitiesTable();
-            } catch (error) {
-                console.error('Failed to load opportunities:', error);
-            }
+                </tr>
+            `).join('');
         }
 
         function renderOpportunitiesTable() {
             const tbody = document.querySelector('#opportunitiesTable tbody');
-            tbody.innerHTML = '';
-
-            opportunities.forEach(opp => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
+            tbody.innerHTML = opportunities.map((opp, index) => `
+                <tr>
                     <td>${opp.title}</td>
-                    <td>${opp.value.toLocaleString()}</td>
-                    <td>
-                        <select onchange="updateOpportunityStage('${opp.id}', this.value)" 
-                                class="stage-${opp.stage.toLowerCase()}">
-                            <option value="Discovery" ${opp.stage === 'Discovery' ? 'selected' : ''}>Discovery</option>
-                            <option value="Proposal" ${opp.stage === 'Proposal' ? 'selected' : ''}>Proposal</option>
-                            <option value="Won" ${opp.stage === 'Won' ? 'selected' : ''}>Won</option>
-                            <option value="Lost" ${opp.stage === 'Lost' ? 'selected' : ''}>Lost</option>
-                        </select>
-                    </td>
+                    <td>$${parseFloat(opp.value).toFixed(2)}</td>
+                    <td><span class="stage-${opp.stage.toLowerCase()}">${opp.stage}</span></td>
                     <td class="actions">
-                        <button onclick="editOpportunity('${opp.id}')" class="btn-small">Edit Value</button>
+                        <button onclick="deleteOpportunity(${index})" class="btn-danger btn-small"><i class="fas fa-trash"></i></button>
                     </td>
-                `;
-                tbody.appendChild(row);
-            });
+                </tr>
+            `).join('');
         }
 
-        async function updateOpportunityStage(oppId, newStage) {
-            try {
-                await apiCall(`/api/opportunities/${oppId}`, {
-                    method: 'PUT',
-                    body: JSON.stringify({ stage: newStage })
-                });
-                loadDashboard(); // Refresh dashboard stats
-            } catch (error) {
-                alert('Failed to update stage: ' + error.message);
-                loadOpportunities(); // Reload to reset the dropdown
-            }
+        function showAddLeadModal() {
+            document.getElementById('leadModal').style.display = 'block';
+            document.getElementById('leadModalTitle').innerText = 'Add New Lead';
+            document.getElementById('leadForm').reset();
+            document.getElementById('leadId').value = '';
         }
 
-        function editOpportunity(oppId) {
-            const opp = opportunities.find(o => o.id === oppId);
-            if (!opp) return;
-            
-            const newValue = prompt('Enter new opportunity value:', opp.value);
-            if (newValue === null) return;
-            
-            const value = parseFloat(newValue);
-            if (isNaN(value) || value < 0) {
-                alert('Please enter a valid positive number');
-                return;
-            }
-            
-            updateOpportunityValue(oppId, value);
+        function closeLeadModal() {
+            document.getElementById('leadModal').style.display = 'none';
         }
 
-        async function updateOpportunityValue(oppId, value) {
-            try {
-                await apiCall(`/api/opportunities/${oppId}`, {
-                    method: 'PUT',
-                    body: JSON.stringify({ value })
-                });
-                loadOpportunities();
-                loadDashboard();
-            } catch (error) {
-                alert('Failed to update value: ' + error.message);
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const leadId = document.getElementById('leadId').value;
+            const name = document.getElementById('leadName').value;
+            const email = document.getElementById('leadEmail').value;
+            const phone = document.getElementById('leadPhone').value;
+            const status = document.getElementById('leadStatus').value;
+
+            if (leadId === '') {
+                leads.push({ name, email, phone, status });
+            } else {
+                leads[leadId] = { name, email, phone, status };
             }
+
+            closeLeadModal();
+            renderLeadsTable();
+            loadDashboard();
+        });
+
+        function showConvertModal(leadIndex) {
+            document.getElementById('convertModal').style.display = 'block';
+            document.getElementById('convertLeadId').value = leadIndex;
+            document.getElementById('convertForm').reset();
         }
 
-        // Utility functions
-        function showError(elementId, message) {
-            const errorElement = document.getElementById(elementId);
-            errorElement.textContent = message;
-            errorElement.style.display = 'block';
+        function closeConvertModal() {
+            document.getElementById('convertModal').style.display = 'none';
         }
 
-        // Close modals when clicking outside
-        window.onclick = function(event) {
-            const leadModal = document.getElementById('leadModal');
-            const convertModal = document.getElementById('convertModal');
-            
-            if (event.target === leadModal) {
-                closeLeadModal();
-            }
-            if (event.target === convertModal) {
-                closeConvertModal();
-            }
+        document.getElementById('convertForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const leadIndex = document.getElementById('convertLeadId').value;
+            const title = document.getElementById('opportunityTitle').value;
+            const value = document.getElementById('opportunityValue').value;
+
+            opportunities.push({ title, value, stage: 'Discovery' });
+
+            // Remove the lead after conversion
+            leads.splice(leadIndex, 1);
+
+            closeConvertModal();
+            renderLeadsTable();
+            renderOpportunitiesTable();
+            loadDashboard();
+        });
+
+        function deleteLead(index) {
+            leads.splice(index, 1);
+            renderLeadsTable();
+            loadDashboard();
+        }
+
+        function deleteOpportunity(index) {
+            opportunities.splice(index, 1);
+            renderOpportunitiesTable();
+            loadDashboard();
         }
     </script>
 </body>
