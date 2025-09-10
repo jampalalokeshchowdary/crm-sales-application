@@ -1,0 +1,19 @@
+# crm-get-requests.http
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InUxIiwiZW1haWwiOiJyZXBAZGVtby5jb20iLCJyb2xlIjoicmVwIiwiaWF0IjoxNzU3NDQ1NDcwLCJleHAiOjE3NTc1MzE4NzB9.iRa9T4mLcsq8bkLzzWGzCoKgzc3rrjYmvZept_AVEtQ
+
+### Get Leads
+GET http://localhost:3000/api/leads
+http-token: {{token}}
+
+###
+
+### Get Opportunities
+GET http://localhost:3000/api/opportunities
+http-token: {{token}}
+
+###
+
+### Get Dashboard Stats
+GET http://localhost:3000/api/dashboard
+http-token: {{token}}

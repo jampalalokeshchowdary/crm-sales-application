@@ -1,0 +1,46 @@
+{
+    "users": [
+      {
+        "id": "u1",
+        "name": "John Rep",
+        "email": "rep@demo.com",
+        "password": "$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+        "role": "rep"
+      },
+      {
+        "id": "u2",
+        "name": "Jane Manager",
+        "email": "manager@demo.com",
+        "password": "$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+        "role": "manager"
+      }
+    ],
+    "leads": [
+      {
+        "id": "l1",
+        "name": "Bob Buyer",
+        "email": "bob@buyer.com",
+        "phone": "1234567890",
+        "status": "New",
+        "ownerId": "u1"
+      },
+      {
+        "id": "l2",
+        "name": "Alice Prospect",
+        "email": "alice@prospect.com",
+        "phone": "0987654321",
+        "status": "Contacted",
+        "ownerId": "u1"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "title": "Bob Buyer - First Deal",
+        "value": 5000,
+        "stage": "Discovery",
+        "ownerId": "u1",
+        "leadId": "l1"
+      }
+    ]
+  }
